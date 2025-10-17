@@ -35,3 +35,15 @@ models:
     # Config indicated by + and applies to all files under models/bronze/
     bronze:
       +materialized: table   #other options are veiw, incremental, ephemeral whatever we want to create the model as
+      schema: bronze  #specifying schema for the models under bronze folder
+    silver:
+      +materialized: table
+      schema: silver
+    gold:
+      +materialized: table
+      schema: gold
+
+# Configuring seeds
+seeds: 
+  sak_dbt:
+    +schema: bronze  #specifying schema for the seeds
