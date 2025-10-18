@@ -1,0 +1,17 @@
+snapshots:
+  - name: gold_items
+    relation: ref('source_gold_item')
+    config:
+      schema: gold
+      database: dbt
+      unique_key: id
+      strategy: timestamp   #how dbt detects changes in the source data.
+      updated_at: updatedate
+      dbt_valid_to_current: "to_date('9999-12-31')" # Specifies that current records should have `dbt_valid_to` set to `'9999-12-31'` instead of `NULL`.
+
+#SCD (Slowly Changing Dimension) Type 2 is about preserving full history of changes to a record.
+#So when a record changes (say the product name, price, or category),
+#instead of overwriting the old data — you keep both versions.
+#That way, you can later see what the record looked like in the past.
+
+#we then make a query to filter the latest records based on the `dbt_valid_to` field.
