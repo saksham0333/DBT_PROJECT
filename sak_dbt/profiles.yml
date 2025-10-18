@@ -6,7 +6,7 @@ sak_dbt:
       http_path: /sql/1.0/warehouses/133602f80fdc7434
       schema: default
       threads: 1
-      token: dapidfc1d582cc9867dc61af4b07daa66728
+      token: 
       type: databricks
     prod:
       catalog: dbt_prod
@@ -14,6 +14,6 @@ sak_dbt:
       http_path: /sql/1.0/warehouses/133602f80fdc7434
       schema: default
       threads: 1
-      token: dapidfc1d582cc9867dc61af4b07daa66728
+      token: 
       type: databricks
   target: dev
